@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Kota Galaksi: Petualangan Pancasila</title>
+<style>
+:root{--pur:#6a3df0;--cy:#22d3ee;--gold:#ffc83d;--card:#1a1f6e;--ok:#2ecc71;--bad:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 0,#3a1c8f,#0a0e3d 70%);color:#fff;font:18px/1.4 "Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.fl{position:fixed;z-index:0;opacity:.35;font-size:54px;animation:fl 7s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(24px) rotate(15deg)}}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow-y:auto;z-index:1;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px))}
+.screen.on{display:flex}
+.w{width:100%;max-width:480px;margin:auto 0;text-align:center}
+h1{font-size:28px;line-height:1.15;margin:6px 0;color:var(--gold);text-shadow:0 0 18px #ffc83d88}
+h1 small{display:block;color:var(--cy);font-size:17px;letter-spacing:1px}
+h2{margin:6px 0;color:var(--gold)}
+.big{font-size:84px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.card{background:linear-gradient(160deg,#272caa,var(--card));border:2px solid #5b63ff;border-radius:22px;padding:16px;margin:10px 0;box-shadow:0 6px 24px #0008;text-align:left}
+input{width:100%;font:inherit;font-size:20px;padding:14px;border-radius:16px;border:3px solid var(--cy);background:#0c1150;color:#fff;margin:6px 0}
+.btn{display:block;width:100%;min-height:58px;border:0;border-radius:30px;font:inherit;font-weight:800;font-size:20px;color:#2a1a00;background:linear-gradient(#ffe07a,var(--gold));box-shadow:0 5px 0 #b88400,0 8px 18px #0006;margin:12px 0;cursor:pointer;touch-action:manipulation}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #b88400}
+.btn:disabled{background:#59607f;color:#c9cde3;box-shadow:none;cursor:not-allowed}
+.btn.sm{width:auto;min-height:44px;font-size:16px;padding:0 20px;display:inline-block}
+.err{color:#ff9d9d;min-height:24px;font-weight:700}
+.hud{width:100%;max-width:480px;display:flex;justify-content:space-between;gap:6px;font-weight:800;font-size:16px}
+.hud span{background:#0c1150cc;border:2px solid var(--cy);border-radius:14px;padding:5px 10px}
+.pbw{width:100%;max-width:480px;height:16px;background:#0c1150;border-radius:10px;border:2px solid var(--cy);margin:8px 0;overflow:hidden}
+#pb{height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gold));transition:width .4s}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;margin:9px 0;padding:10px 14px;text-align:left;font:inherit;font-size:19px;font-weight:700;color:#fff;background:#2a30b8;border:3px solid #6f77ff;border-radius:18px;cursor:pointer;touch-action:manipulation}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a1a00;display:grid;place-items:center}
+.opt.ok{background:#157a3f;border-color:var(--ok)}
+.opt.no{background:#9a2b3a;border-color:var(--bad);animation:sh .35s}
+.opt:disabled{cursor:default;color:#fff}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#qt{font-size:21px;font-weight:700}
+#fb{min-height:20px;margin:6px 0;padding:0;font-size:17px;border-radius:14px}
+#fb.ok{background:#0f5c30;padding:10px}#fb.no{background:#7a2130;padding:10px}
+.st{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:10px 0;border-radius:20px;background:#1a1f6e;border:3px solid #444aa8;text-align:left}
+.st .pl{font-size:42px}.st.cur{border-color:var(--gold);box-shadow:0 0 18px #ffc83d88}.st.lock{opacity:.5}
+.st .tx{flex:1}.st .tx small{display:block;color:#b9c0ff}
+.sky{position:relative;width:100%;max-width:480px;height:62vh;overflow:hidden}
+.rk{position:absolute;left:50%;bottom:0;margin-left:-45px;text-align:center;animation:lift 3.2s cubic-bezier(.5,0,.9,.6) forwards}
+.rk i{display:block;font-style:normal;font-size:84px;transform:rotate(-45deg)}
+.rk em{display:block;font-style:normal;font-size:40px;margin-top:-26px;animation:fire .15s infinite alternate}
+@keyframes lift{to{transform:translateY(-110vh)}}@keyframes fire{to{transform:scale(1.25,1.6)}}
+.cf{position:fixed;top:-40px;font-size:30px;z-index:3;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.cert{border:6px double var(--gold);border-radius:18px;background:linear-gradient(160deg,#2a1d85,#0f1465);padding:18px 12px;text-align:center;margin:10px 0}
+.cert h3{color:var(--gold);margin:0 0 6px;font-size:22px}.cert .nm{font-size:28px;font-weight:800;color:var(--cy);word-break:break-word}
+.nl{font-size:54px;font-weight:900;color:var(--gold);line-height:1}
+.row{display:flex;gap:8px;justify-content:center;margin:8px 0}.row div{flex:1;border-radius:14px;padding:8px;font-weight:800}
+.pb{padding:10px 12px;margin:8px 0;border-radius:14px;background:#141a80;border-left:8px solid #666;font-size:16px;text-align:left}
+.pb.ok{border-color:var(--ok)}.pb.no{border-color:var(--bad)}
+#mute{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:5;width:48px;height:48px;border-radius:50%;border:3px solid var(--cy);background:#0c1150;font-size:22px;cursor:pointer}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div class="fl" style="top:14%;left:6%">🪐</div><div class="fl" style="top:60%;right:5%;animation-delay:-3s">☄️</div><div class="fl" style="bottom:6%;left:12%;animation-delay:-5s">🌙</div>
+<button id="mute" aria-label="Suara">🔊</button>
+
+<section class="screen on" id="s-intro"><div class="w">
+ <div class="big">🚀</div>
+ <h1><small>MISI KOTA GALAKSI</small>PETUALANGAN PANCASILA</h1>
+ <p>Ayo, Astronaut Cilik! Selesaikan 5 stasiun dan kumpulkan bintang! 👨‍🚀⭐</p>
+ <div class="card"><label for="nm">Nama astronaut:</label><input id="nm" maxlength="30" placeholder="Tulis namamu" autocomplete="off">
+ <label for="kl">Kelas:</label><input id="kl" maxlength="8" value="3" autocomplete="off"><div class="err" id="er"></div></div>
+ <button class="btn" id="go">🚀 MULAI MISI</button>
+</div></section>
+
+<section class="screen" id="s-launch"><div class="sky" id="sky"></div>
+ <h2>Roket meluncur ke galaksi…</h2><button class="btn sm" id="skip">Lewati ▶</button></section>
+
+<section class="screen" id="s-map"><div class="w">
+ <h2>🗺️ Peta Misi</h2><div id="mapl"></div></div></section>
+
+<section class="screen" id="s-quiz">
+ <div class="hud"><span id="hS">⭐ 0</span><span id="hN">Nilai 0</span><span id="hP">0/35</span></div>
+ <div class="pbw"><div id="pb"></div></div>
+ <div class="w" style="margin:0;max-width:480px">
+  <div style="color:var(--cy);font-weight:800" id="qh"></div>
+  <div class="card"><div id="qt"></div></div>
+  <div id="ops"></div><div id="fb"></div>
+  <button class="btn" id="nx" disabled>LANJUT ▶</button></div></section>
+
+<section class="screen" id="s-clear"><div class="w">
+ <div class="big" id="cE">🌟</div><h2 id="cT"></h2><div id="cS" style="font-size:44px"></div>
+ <p id="cP"></p><button class="btn" id="cB"></button></div></section>
+
+<section class="screen" id="s-win"><div class="w">
+ <div class="big">🛸</div><h1>MISI BERHASIL!</h1><p style="font-size:22px">🎉 Hebat! Semua stasiun selesai! 🎉</p>
+ <div style="font-size:56px">🌟👨‍🚀🌟</div><button class="btn" id="wB">🏆 LIHAT HASIL</button></div></section>
+
+<section class="screen" id="s-res"><div class="w" id="rw" style="margin-top:0"></div></section>
+
+<script>
+// [soal, jawaban benar, salah1, salah2, salah3, pembahasan]
+const Q=[
+// Stasiun 1
+["Sila ketiga Pancasila berbunyi “Persatuan Indonesia”. Sikap yang sesuai dengan sila ini adalah ….","hidup rukun dan kompak bersama teman","memilih teman hanya yang kaya","mencontek saat ulangan","menolak ikut kerja bakti","Persatuan berarti rukun, kompak, dan mau bekerja sama."],
+["Saat Hari Sumpah Pemuda, kelompok lain menampilkan tarian daerah. Lina menonton dan bertepuk tangan. Sikap menghargai keberagaman ini sesuai sila ke ….","3 (Persatuan Indonesia)","1 (Ketuhanan Yang Maha Esa)","2 (Kemanusiaan yang Adil dan Beradab)","4 (Kerakyatan)","Menghargai budaya daerah lain menjaga persatuan bangsa, yaitu sila ke-3."],
+["🙏 Murid kelas 3 berdoa bersama sebelum pelajaran dimulai. Kegiatan ini adalah pengamalan sila ke ….","satu","dua","tiga","empat","Berdoa adalah wujud iman kepada Tuhan, yaitu sila ke-1."],
+["Sila kelima Pancasila adalah Keadilan Sosial bagi Seluruh Rakyat Indonesia. Contoh sikapnya adalah ….","membagi tugas piket secara adil","mengambil jatah makanan paling banyak","tidak mau meminjamkan pensil","berteman hanya dengan yang memberi hadiah","Adil berarti membagi dengan seimbang dan tidak pilih kasih."],
+["Rafi melihat Tika terjatuh dan bukunya berserakan. Tindakan yang sesuai sila kedua adalah ….","menolong Tika berdiri dan merapikan bukunya","menertawakan Tika","pura-pura tidak melihat","menyuruh Tika membereskan sendiri","Sila kedua mengajarkan kita saling menolong dan peduli sesama."],
+["Sila keempat mengajarkan musyawarah. Sikap yang sesuai dengan sila ini adalah ….","mengambil keputusan bersama lewat musyawarah","memaksakan pendapat sendiri","marah jika usul tidak dipakai","pergi saat teman berdiskusi","Musyawarah berarti berdiskusi dan memutuskan bersama."],
+["Sikap berikut yang mencerminkan pengamalan Pancasila di sekolah adalah ….","bekerja sama membersihkan taman sekolah","mengejek teman yang sulit belajar","mengambil barang teman tanpa izin","tidak mau ikut kerja bakti","Bekerja sama adalah contoh sikap persatuan yang baik."],
+// Stasiun 2
+["🧓🛍️ Seorang kakek kesulitan membawa belanjaan berat di dekat sekolah. Tindakan yang paling tepat sesuai nilai kemanusiaan adalah ….","menyapa dengan sopan dan menawarkan bantuan","berjalan cepat mendahului kakek","hanya melihat dari jauh","menegur kakek karena belanjaannya banyak","Menolong orang yang kesulitan adalah sikap kemanusiaan (sila ke-2)."],
+["Dalam pemilihan ketua kelas, Dimas mendapat suara terbanyak, sedangkan Yuni kalah. Sikap terbaik Yuni adalah ….","menerima hasilnya dengan lapang dada dan tetap bekerja sama","merusak papan tulis","tidak mau ikut kegiatan kelas","mengajak teman tidak mendengarkan Dimas","Hasil musyawarah harus diterima dengan lapang dada."],
+["🗣️ Anak-anak duduk melingkar dan berbicara bergantian sambil saling mendengarkan. Sikap ini adalah ….","bermusyawarah dan menghargai pendapat teman","memaksakan kehendak","mementingkan kelompok sendiri","mengabaikan pendapat teman","Saling mendengarkan adalah sikap musyawarah yang baik."],
+["Mira menemani temannya yang sakit di ruang UKS dan menyemangatinya. Sikap Mira sesuai dengan sila ke ….","dua, Kemanusiaan yang Adil dan Beradab","satu, Ketuhanan Yang Maha Esa","empat, Kerakyatan","lima, Keadilan Sosial","Peduli pada teman yang sakit adalah sikap kemanusiaan."],
+["Temanmu sedang beribadah dengan cara yang berbeda darimu. Sikap yang benar adalah ….","menghormati dan tidak mengganggunya","mengejeknya","menertawakannya","berteriak di dekatnya","Saling menghormati ibadah adalah pengamalan sila ke-1."],
+["Kelas 3 mengadakan kerja bakti membersihkan ruang kelas. Sikap yang menunjukkan persatuan adalah ….","ikut bekerja sama sampai selesai","bermain sendiri","menyuruh teman lain saja","pulang lebih dulu","Kerja sama membuat pekerjaan ringan dan kelas tetap rukun."],
+["Salsa membagi kue ulang tahun sama rata kepada semua teman. Sikap Salsa sesuai sila ke ….","lima, Keadilan Sosial","satu, Ketuhanan","dua, Kemanusiaan","empat, Kerakyatan","Membagi sama rata adalah wujud keadilan."],
+// Stasiun 3
+["Para perumus Pancasila berasal dari latar belakang berbeda, tetapi saling menghargai pendapat. Keteladanan yang patut ditiru adalah ….","menghargai perbedaan dan mengutamakan kepentingan bersama","memaksakan kehendak sendiri","mudah marah saat berbeda pendapat","tidak mau bekerja sama","Para perumus mengutamakan kepentingan bersama."],
+["Perumus Pancasila berjiwa besar saat menyusun dasar negara. Saat diskusi kelompok, kamu bisa meneladaninya dengan ….","mendengarkan teman sampai selesai sebelum memberi usul","memotong pembicaraan dengan suara keras","keluar kelompok jika idemu tidak dipakai","menganggap pendapatmu paling benar","Berjiwa besar berarti mau mendengarkan dan menghargai orang lain."],
+["Para perumus Pancasila rela berkorban demi kemerdekaan. Siswa kelas 3 dapat meneladaninya dengan ….","mau mengalah demi kepentingan bersama","selalu ingin menang sendiri","merasa paling hebat","tidak mau ikut piket","Mau mengalah demi bersama adalah wujud rela berkorban."],
+["Para perumus Pancasila sangat mencintai tanah air. Contoh sikap cinta tanah air siswa adalah ….","bangga memakai produk buatan Indonesia","meremehkan budaya daerah lain","malu berbahasa Indonesia","merusak fasilitas umum","Bangga pada produk dalam negeri adalah cinta tanah air."],
+["Manakah sikap perumus Pancasila yang dapat ditiru siswa kelas 3?","mengutamakan kepentingan bersama di atas kepentingan pribadi","selalu ingin menang sendiri","enggan mendengar saran orang lain","memaksa teman menuruti kita","Kepentingan bersama lebih penting daripada kepentingan diri sendiri."],
+["Pendapat Anto berbeda dengan pendapat Siti saat rapat kelas. Sebagai peniru perumus Pancasila, Anto sebaiknya ….","menghargai pendapat Siti dan mencari keputusan bersama","mengejek Siti","tidak mau berbicara lagi","memaksa Siti setuju","Perbedaan pendapat diselesaikan dengan saling menghargai."],
+["Perumus Pancasila ingin bangsa yang beragam tetap bersatu. Contoh sikap siswa yang sesuai adalah ….","bermain bersama teman yang berbeda suku","memilih teman yang sama suku saja","mengejek logat teman","tidak mau sekelompok dengan teman baru","Berteman tanpa membeda-bedakan menjaga persatuan."],
+// Stasiun 4
+["Ciri-ciri: dibuat lewat diskusi bersama, disetujui dan ditaati bersama, dan dipajang di dinding kelas. Ini adalah ciri ….","kesepakatan kelas","hak anak di keluarga","peraturan lalu lintas","jadwal pelajaran mingguan","Kesepakatan kelas dibuat dan ditaati oleh seluruh warga kelas."],
+["Contoh kesepakatan di sekolah yang dibuat bersama warga kelas adalah ….","berbicara dengan sopan dan bergiliran saat diskusi","tidur siang di rumah","membantu ibu mencuci piring","bermain gawai di rumah","Kesepakatan sekolah berlaku di lingkungan sekolah."],
+["Setiap sore sebelum mandi, Dani memasukkan mainannya ke dalam kotak. Dani menjalankan kewajibannya di ….","rumah","perpustakaan","kantin sekolah","ruang kepala sekolah","Merapikan mainan sendiri adalah kewajiban di rumah."],
+["Peraturan sekolah dibuat dan dipatuhi oleh seluruh warga sekolah agar ….","kegiatan belajar tertib, aman, dan lancar","siswa tidak perlu belajar","hanya guru yang bekerja","siswa tidak boleh berteman","Peraturan membuat sekolah nyaman dan aman."],
+["Perilaku yang menunjukkan kepatuhan pada peraturan sekolah adalah ….","berbaris tertib sebelum masuk kelas","berlarian dan saling mendorong","datang terlambat","membuang sampah sembarangan","Berbaris tertib adalah contoh mematuhi peraturan."],
+["Kesepakatan kelas dibuat melalui musyawarah agar ….","semua merasa dilibatkan dan mau menjalankannya","satu anak saja menentukan semua aturan","aturan boleh dilanggar","pelajaran terhambat","Dengan musyawarah, semua anggota kelas ikut memiliki aturan."],
+["Kesepakatan kelas berbunyi “Buanglah sampah pada tempatnya”. Saat melihat bungkus permen di kolong bangkumu, kamu sebaiknya ….","memungutnya dan membuangnya ke tempat sampah","membiarkannya","mendorongnya ke bawah meja teman","menaruhnya di kursi kosong","Menjalankan kesepakatan berarti membuang sampah pada tempatnya."],
+// Stasiun 5
+["Perbedaan hak dan kewajiban di rumah yang tepat adalah ….","hak diterima atau diperoleh, kewajiban harus dilakukan","hak harus dilakukan, kewajiban diterima","hak hanya milik orang tua","hak dan kewajiban tidak berhubungan","Hak adalah yang kita terima, kewajiban adalah yang kita lakukan."],
+["Nadia diberi kesempatan oleh orang tuanya untuk menyampaikan pendapat saat memilih tempat liburan. Hal ini termasuk ….","hak anak di dalam keluarga","kewajiban membantu orang tua","aturan bermain di rumah teman","tugas piket kebersihan","Menyampaikan pendapat dan didengar adalah hak anak."],
+["Pernyataan yang tepat tentang hak dan kewajiban di rumah adalah ….","anak berhak mendapat kasih sayang dan wajib menghormati orang tua","anak boleh memaksa dibelikan semua barang","anak tidak perlu menuruti nasihat","kewajiban hanya milik orang tua","Anak punya hak sekaligus kewajiban."],
+["Kakak sedang mencuci motor dan Ibu menjemur baju. Tindakan yang tepat sebagai tanggung jawabmu di rumah adalah ….","membantu merapikan kamar atau menyiapkan piring makan","bermain gawai sepanjang sore","menyuruh adik mengerjakan semuanya","membuang bungkus makanan sembarangan","Membantu pekerjaan ringan adalah tanggung jawab anak."],
+["Sepulang sekolah, Sinta sedih karena nilai ulangannya kurang. Ayah mendengarkan dengan sabar dan memberinya semangat. Hak yang Sinta peroleh adalah ….","kasih sayang dan perhatian dari orang tua","menyapu halaman setiap sore","mencuci piring setelah makan","merapikan tempat tidur","Perhatian dan kasih sayang adalah hak anak."],
+["Pada Minggu pagi, Fajar mengusulkan pergi ke pantai dengan sopan dan keluarganya mendengarkan. Ini menunjukkan anak berhak ….","menyampaikan pendapat dengan sopan dan dihargai","memaksakan kehendak","melarang adik berbicara","mengabaikan keputusan bersama","Pendapat anak berhak didengar dan dihargai."],
+["Saat bel masuk berbunyi, Gita merapikan alat tulis dan duduk dengan tertib. Sikap Gita menunjukkan pelaksanaan ….","kewajiban anak di sekolah","hak bermain saat istirahat","hak mendapat nilai terbaik","hak libur tambahan","Tertib saat belajar adalah kewajiban murid di sekolah."]
+];
+const ST=[["Kenali Sila Pancasila","🪐"],["Pancasila di Sekitarku","🌍"],["Teladan Perumus","🌕"],["Kesepakatan & Peraturan","🛸"],["Hak & Kewajiban","☀️"]];
+const N=Q.length,PER=7,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S,boost=1,lt=null;
+function fresh(){S={name:"",kls:"",qi:0,st:0,res:Array(N).fill(null),stars:[],ans:false,order:[]}}
+const score=()=>S.res.filter(r=>r&&r.ok).length, answered=()=>S.res.filter(Boolean).length;
+function show(id){document.querySelectorAll(".screen").forEach(e=>e.classList.remove("on"));$(id).classList.add("on");$(id).scrollTop=0}
+// ===== Audio =====
+let AC,mute=false,bgT,ni=0;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,t,d,ty,v){const a=ac();if(!a||mute)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t;o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d+.05)}
+const sfx={ok(){tone(660,0,.15);tone(880,.12,.3)},bad(){tone(220,0,.25,"sawtooth",.09);tone(170,.16,.3,"sawtooth",.09)},clk(){tone(520,0,.07,"square",.06)},win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,.35,"triangle",.18))},go(){for(let i=0;i<8;i++)tone(120+i*40,i*.3,.4,"sawtooth",.05)}};
+const notes=[392,494,587,784,587,494,440,523,659,880,659,523];
+function bgm(){clearInterval(bgT);bgT=setInterval(()=>{if(!mute){const f=notes[ni%notes.length];tone(f,0,.35,"triangle",.05);if(ni%4===0)tone(f/2,0,.8,"sine",.05)}ni++},380)}
+$("mute").onclick=()=>{mute=!mute;$("mute").textContent=mute?"🔇":"🔊";if(!mute){ac();sfx.clk()}};
+// ===== Latar bintang =====
+const cv=$("bg"),cx=cv.getContext("2d");let ss=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;ss=Array.from({length:90},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.3,v:Math.random()*.6+.1}))}
+function dr(){cx.clearRect(0,0,cv.width,cv.height);ss.forEach(s=>{s.y+=s.v*boost;if(s.y>cv.height){s.y=0;s.x=Math.random()*cv.width}cx.fillStyle="rgba(255,255,255,"+(.4+s.r/3)+")";cx.fillRect(s.x,s.y,s.r,s.r*boost*.6+s.r)});requestAnimationFrame(dr)}
+addEventListener("resize",rs);rs();dr();
+// ===== Pembuka & peluncuran =====
+function start(){
+ const n=$("nm").value.trim();
+ if(!n){$("er").textContent="Tulis namamu dulu ya! ✏️";$("nm").focus();return}
+ $("er").textContent="";fresh();S.name=n;S.kls=$("kl").value.trim()||"3";
+ ac();sfx.go();bgm();launch()}
+function launch(){
+ $("sky").innerHTML='<div class="rk"><i>🚀</i><em>🔥</em></div>';boost=9;show("s-launch");
+ clearTimeout(lt);lt=setTimeout(toMap,3400)}
+function toMap(){clearTimeout(lt);lt=null;boost=1;showMap()}
+$("go").onclick=start;$("nm").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+$("skip").onclick=()=>{if(lt)toMap()};
+// ===== Peta =====
+function showMap(){
+ let h="";
+ ST.forEach((s,i)=>{
+  const done=i<S.st,cur=i===S.st,stat=done?"⭐".repeat(S.stars[i]||1):cur?"Siap dimulai!":"🔒 Terkunci";
+  h+='<div class="st '+(cur?"cur":done?"":"lock")+'"><div class="pl">'+s[1]+'</div><div class="tx"><b>Stasiun '+(i+1)+'</b><small>'+s[0]+' • Soal '+(i*PER+1)+"–"+(i*PER+PER)+"</small><small>"+stat+"</small></div></div>"});
+ h+='<button class="btn" id="enter">▶ MASUK STASIUN '+(S.st+1)+"</button>";
+ $("mapl").innerHTML=h;$("enter").onclick=()=>{sfx.clk();S.qi=S.st*PER;renderQ();show("s-quiz")};
+ show("s-map")}
+// ===== Soal =====
+function hud(){const c=score(),a=answered();$("hS").textContent="⭐ "+c;$("hN").textContent="Nilai "+Math.round(c/N*100);$("hP").textContent=a+"/"+N;$("pb").style.width=a/N*100+"%"}
+function renderQ(){
+ const q=Q[S.qi],o=[0,1,2,3];S.ans=false;
+ for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+ S.order=o;
+ $("qh").textContent=ST[S.st][1]+" Stasiun "+(S.st+1)+" • Soal "+(S.qi%PER+1)+" dari "+PER;
+ $("qt").textContent=q[0];
+ $("ops").innerHTML=o.map((k,i)=>'<button class="opt" data-i="'+i+'"><b>'+"ABCD"[i]+"</b><span>"+esc(q[1+k])+"</span></button>").join("");
+ $("ops").querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+ const f=$("fb");f.className="";f.textContent="";
+ $("nx").disabled=true;$("nx").textContent=S.qi%PER===PER-1?"SELESAI STASIUN ✔":"LANJUT ▶";
+ hud();$("s-quiz").scrollTop=0}
+function pick(i){
+ if(S.ans||S.res[S.qi])return;S.ans=true;
+ const q=Q[S.qi],ok=S.order[i]===0;
+ S.res[S.qi]={pick:q[1+S.order[i]],ok};
+ const bs=$("ops").querySelectorAll(".opt");
+ bs.forEach((b,j)=>{b.disabled=true;if(S.order[j]===0)b.classList.add("ok");else if(j===i)b.classList.add("no")});
+ const f=$("fb");f.className=ok?"ok":"no";
+ f.textContent=(ok?"🎉 Benar! ":"😊 Belum tepat. Jawaban benar: "+q[1]+". ")+q[5];
+ ok?sfx.ok():sfx.bad();hud();$("nx").disabled=false;f.scrollIntoView({block:"nearest"})}
+$("nx").onclick=()=>{
+ if(!S.ans)return;sfx.clk();
+ if(S.qi%PER===PER-1)return clearSt();
+ S.qi++;renderQ()};
+function clearSt(){
+ let c=0;for(let i=S.st*PER;i<S.st*PER+PER;i++)if(S.res[i]&&S.res[i].ok)c++;
+ const s=c>=6?3:c>=4?2:1;S.stars[S.st]=s;
+ $("cE").textContent=ST[S.st][1];$("cT").textContent="Stasiun "+(S.st+1)+" selesai!";
+ $("cS").textContent="⭐".repeat(s)+"☆".repeat(3-s);
+ $("cP").textContent="Kamu menjawab benar "+c+" dari "+PER+" soal. "+(s===3?"Luar biasa!":s===2?"Bagus sekali!":"Terus semangat!");
+ const last=S.st===ST.length-1;$("cB").textContent=last?"🌌 MENUJU PUNCAK GALAKSI":"🗺️ KE PETA MISI";
+ sfx.win();show("s-clear")}
+$("cB").onclick=()=>{sfx.clk();if(S.st===ST.length-1)return win();S.st++;showMap()};
+// ===== Kemenangan & hasil =====
+function win(){
+ show("s-win");sfx.win();
+ for(let i=0;i<30;i++){const e=document.createElement("div");e.className="cf";e.textContent=["⭐","🌟","✨","🎉","🪐"][i%5];e.style.left=Math.random()*95+"%";e.style.animationDuration=(2.5+Math.random()*2.5)+"s";e.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+$("wB").onclick=()=>{sfx.clk();result()};
+function result(){
+ const c=score(),wr=N-c,nl=Math.round(c/N*100),r=nl>=85?3:nl>=60?2:1;
+ let h='<h2>📊 Rekap Hasil</h2><div class="card" style="text-align:center"><div>Nilai Akhir</div><div class="nl">'+nl+'</div><div style="font-size:36px">'+"⭐".repeat(r)+"☆".repeat(3-r)+'</div>'
+ +'<div class="row"><div style="background:#157a3f">✅ Benar<br>'+c+'</div><div style="background:#9a2b3a">❌ Salah<br>'+wr+'</div><div style="background:#2a30b8">📝 Soal<br>'+N+"</div></div>"
+ +'<small>Nilai = benar ÷ jumlah soal × 100</small></div>'
+ +'<div class="cert"><div style="font-size:40px">🏅</div><h3>SERTIFIKAT PETUALANG GALAKSI</h3><div>Diberikan kepada</div><div class="nm">'+esc(S.name)+'</div><div>Kelas '+esc(S.kls)+'</div>'
+ +'<p>telah menyelesaikan Misi Kota Galaksi: Petualangan Pancasila dengan nilai <b style="color:var(--gold)">'+nl+'</b></p><div style="font-size:30px">'+"⭐".repeat(r)+'</div><small>'+new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+"</small></div>"
+ +'<h2>📖 Pembahasan</h2>';
+ Q.forEach((q,i)=>{const x=S.res[i];h+='<div class="pb '+(x.ok?"ok":"no")+'"><b>'+(i+1)+". "+(x.ok?"✅":"❌")+"</b> "+esc(q[0])+"<br><b>Jawaban benar:</b> "+esc(q[1])+(x.ok?"":"<br><b>Jawabanmu:</b> "+esc(x.pick))+"<br><i>"+esc(q[5])+"</i></div>"});
+ h+='<button class="btn" id="again">🔄 MAIN LAGI</button>';
+ $("rw").innerHTML=h;$("again").onclick=again;show("s-res")}
+function again(){sfx.clk();fresh();$("nm").value="";$("kl").value="3";$("er").textContent="";boost=1;show("s-intro")}
+fresh();
+</script></body></html>
